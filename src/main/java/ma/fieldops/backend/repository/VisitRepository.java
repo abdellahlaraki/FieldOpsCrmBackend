@@ -9,5 +9,6 @@ public interface VisitRepository extends JpaRepository<Visit,Long> {
 
     Optional<Visit> findByAppointment(Long appointmentId);
 
-    boolean existsAllByAppointmentId(Long appointmentId);
+    boolean existsByAppointmentId(Long appointmentId);
+    Optional<Visit> findByIdAndAppointmentAssignedToUsername(Long visitId,String username);
 }

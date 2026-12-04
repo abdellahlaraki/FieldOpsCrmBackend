@@ -7,4 +7,6 @@ import java.util.Optional;
 
 public interface VisitReportRepository extends JpaRepository<VisitReport,Long> {
      Optional<VisitReport> findByVisitId(Long visitId);
+
+     boolean existsByVisitId(Long visitId);
 }

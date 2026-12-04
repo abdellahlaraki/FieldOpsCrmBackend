@@ -9,9 +9,10 @@ import java.util.Optional;
 
 public interface CustomerRepository extends JpaRepository<Customer,Long> {
 
+    Boolean existsByName(String name);
     Optional<Customer> findByName(String name);
 
-    Page<Customer> findByNameContainsIgnoreCase(String name, Pageable pageable);
+    Page<Customer> findByNameContainingIgnoreCase(String name, Pageable pageable);
 
     Page<Customer> findByCityIgnoreCase(String city,Pageable pageable);
 }

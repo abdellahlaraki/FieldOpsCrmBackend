@@ -1,7 +1,14 @@
 package ma.fieldops.backend;
 
+import io.swagger.v3.oas.annotations.OpenAPIDefinition;
+import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.security.SecurityScheme;
+
+import ma.fieldops.backend.entity.Customer;
 import ma.fieldops.backend.entity.Role;
 import ma.fieldops.backend.entity.User;
+import ma.fieldops.backend.repository.CustomerRepository;
 import ma.fieldops.backend.repository.RoleRepository;
 import ma.fieldops.backend.repository.UserRepository;
 import org.springframework.boot.CommandLineRunner;
@@ -15,6 +22,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import java.util.Arrays;
 
 @SpringBootApplication
+@SecurityScheme(name = "bearerAuth", type = SecuritySchemeType.HTTP, scheme = "bearer", bearerFormat = "JWT")
+@OpenAPIDefinition(security = @SecurityRequirement(name = "bearerAuth"))
 public class BackendApplication {
 
     public static void main(String[] args) {
@@ -42,7 +51,6 @@ public class BackendApplication {
             createUserIfMissing(userRepository, passwordEncoder, "Dirigeant", "boss", "boss@fieldops.local", "123", admin, manager);
         };
     }
-
     private Role createRoleIfMissing(RoleRepository rep,String name,String description){
         return rep.findByName(name).orElseGet(()-> rep.save(Role.builder().name(name).description(description).build())
         );
@@ -57,4 +65,6 @@ public class BackendApplication {
         user.getRoles().addAll(Arrays.asList(roles));
         repo.save(user);
     }*/
+
+
 }
